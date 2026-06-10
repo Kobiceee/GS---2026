@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSpy - Monitorização Espacial</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0b111e; color: #fff; line-height: 1.6; }
+        header { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(10px); padding: 20px; position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid #1e293b; }
+        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+        nav a { color: #fff; text-decoration: none; margin-left: 20px; font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: #10b981; }
+        .logo { font-size: 24px; font-weight: bold; color: #10b981; }
+        .hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 20px; background: radial-gradient(circle at center, #1e293b 0%, #0b111e 100%); }
+        .hero-content { max-width: 800px; }
+        .hero h1 { font-size: 48px; margin-bottom: 20px; color: #f8fafc; }
+        .hero p { font-size: 18px; margin-bottom: 30px; color: #94a3b8; }
+        .btn { background: #10b981; color: #fff; padding: 12px 30px; border-radius: 5px; text-decoration: none; font-weight: bold; transition: 0.3s; }
+        .btn:hover { background: #059669; }
+        .ods-section { max-width: 1200px; margin: 80px auto; padding: 0 20px; text-align: center; }
+        .ods-cards { display: flex; justify-content: center; gap: 30px; margin-top: 40px; flex-wrap: wrap; }
+        .card { background: #1e293b; padding: 30px; border-radius: 10px; border: 1px solid #334155; width: 300px; }
+        .card h3 { color: #10b981; margin-bottom: 15px; }
+        footer { background: #0f172a; text-align: center; padding: 20px; color: #64748b; margin-top: 50px; }
+    </style>
+</head>
+<body>
+    
+<script src="navbar.js"></script>
+<eco-navbar></eco-navbar>
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Monitorização Aeroespacial contra a Desflorestação</h1>
+            <p>Utilizamos dados de microssatélites em órbita baixa para identificar focos de desflorestação ilegal em tempo real, transformando a preservação da Terra numa economia sustentável através de créditos de carbono.</p>
+            <a href="dashboard.html" class="btn">Ver Monitorização Ativa</a>
+        </div>
+    </section>
+
+    <section class="ods-section">
+        <h2>Impacto e Objetivos Globais (ODS)</h2>
+        <div class="ods-cards">
+            <div class="card">
+                <h3>ODS 9</h3>
+                <p><strong>Indústria, Inovação e Infraestrutura:</strong> Integração de infraestruturas espaciais avançadas com tecnologias terrestres para criar novas cadeias de valor sustentáveis.</p>
+            </div>
+            <div class="card">
+                <h3>ODS 13</h3>
+                <p><strong>Ação Climática:</strong> Combate direto às alterações climáticas através do controlo rigoroso e em tempo real das emissões geradas pelas queimadas e desflorestação.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 EcoSpy - Global Solution FIAP</p>
+    </footer>
+
+</body>
+</html>

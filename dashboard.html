@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSpy - Dashboard de Satélite</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0b111e; color: #fff; padding-top: 100px; }
+        header { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(10px); padding: 20px; position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid #1e293b; }
+        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+        nav a { color: #fff; text-decoration: none; margin-left: 20px; font-weight: 500; }
+        nav a:hover { color: #10b981; }
+        .logo { font-size: 24px; font-weight: bold; color: #10b981; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+
+        .map-container { background: #1e293b; border-radius: 10px; padding: 20px; border: 1px solid #334155; text-align: center; }
+        .map-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px; }
+        .region-btn { background: #059669; border: none; padding: 40px 20px; color: white; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .region-btn:hover { background: #10b981; transform: scale(1.03); }
+        .region-btn.danger { background: #dc2626; }
+
+        .panel-info { background: #1e293b; border-radius: 10px; padding: 30px; border: 1px solid #334155; display: flex; flex-direction: column; justify-content: center; }
+        .status-box { background: #0f172a; padding: 20px; border-radius: 8px; border-left: 5px solid #10b981; margin-top: 20px; }
+        .status-box.alert-active { border-left-color: #dc2626; }
+    </style>
+</head>
+<body>
+<script src="navbar.js"></script>
+<eco-navbar></eco-navbar>
+
+    <main class="container">
+        <div class="map-container">
+            <h2>Simulador de Varredura Orbital</h2>
+            <p>Selecione uma região do quadrante abaixo para simular a análise do satélite:</p>
+            <div class="map-grid">
+                <button class="region-btn" onclick="analisarRegiao('Setor Alfa', false)">Setor Alfa</button>
+                <button class="region-btn" onclick="analisarRegiao('Setor Beta', false)">Setor Beta</button>
+                <button class="region-btn danger" onclick="analisarRegiao('Setor Gama', true)">Setor Gama</button>
+                <button class="region-btn" onclick="analisarRegiao('Setor Delta', false)">Setor Delta</button>
+                <button class="region-btn" onclick="analisarRegiao('Setor Épsilon', false)">Setor Épsilon</button>
+                <button class="region-btn" onclick="analisarRegiao('Setor Zeta', false)">Setor Zeta</button>
+            </div>
+        </div>
+
+        <div class="panel-info">
+            <h2>Dados de Telemetria</h2>
+            <div id="statusBox" class="status-box">
+                <h3 id="regiaoNome">Aguardando seleção...</h3>
+                <p id="regiaoStatus">Clique num dos quadrantes do mapa satélite para iniciar a receção de dados.</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function analisarRegiao(nome, temPerigo) {
+            const statusBox = document.getElementById('statusBox');
+            const regiaoNome = document.getElementById('regiaoNome');
+            const regiaoStatus = document.getElementById('regiaoStatus');
+
+            regiaoNome.innerText = "Sinal Técnico: " + nome;
+
+            if(temPerigo) {
+                statusBox.className = "status-box alert-active";
+                regiaoStatus.innerHTML = "⚠️ <strong>ALERTA DE DESFLORESTAÇÃO DETETADO!</strong><br>Análise de infravermelho térmico detetou perda de vegetação ativa nas últimas 2 horas. Coordenadas enviadas às autoridades locais.";
+                alert("Alerta crítico gerado para o " + nome + "!");
+            } else {
+                statusBox.className = "status-box";
+                regiaoStatus.innerHTML = "✅ <strong>Situação Estável.</strong><br>Índice de cobertura vegetal preservado. Sem anomalias de calor detetadas pelo sensor orbital.";
+            }
+        }
+    </script>
+</body>
+</html>

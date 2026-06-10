@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSpy - Calculadora de Impacto</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0b111e; color: #fff; padding-top: 100px; }
+        header { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(10px); padding: 20px; position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid #1e293b; }
+        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+        nav a { color: #fff; text-decoration: none; margin-left: 20px; font-weight: 500; }
+        nav a:hover { color: #10b981; }
+        .logo { font-size: 24px; font-weight: bold; color: #10b981; }
+
+        .container { max-width: 600px; margin: 40px auto; background: #1e293b; padding: 40px; border-radius: 10px; border: 1px solid #334155; }
+        h2 { margin-bottom: 10px; color: #f8fafc; }
+        p { color: #94a3b8; margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #10b981; }
+        input { width: 100%; padding: 12px; background: #0f172a; border: 1px solid #334155; color: white; border-radius: 6px; margin-bottom: 20px; font-size: 16px; }
+        button { width: 100%; background: #10b981; color: white; padding: 14px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        button:hover { background: #059669; }
+        
+        .result-box { display: none; background: #0f172a; padding: 20px; border-radius: 6px; margin-top: 25px; border-left: 5px solid #10b981; }
+        .result-box h4 { margin-bottom: 5px; color: #fff; }
+    </style>
+</head>
+<body>
+<script src="navbar.js"></script>
+<eco-navbar></eco-navbar>
+
+    <main class="container">
+        <h2>Simulador de Mitigação de Danos</h2>
+        <p>Insira a estimativa de área florestal recuperada ou protegida para calcular as toneladas de CO₂ retidas e o valor de mercado gerado em Créditos de Carbono terrestres.</p>
+        
+        <form id="calcForm" onsubmit="calcularImpacto(event)">
+            <label for="hectares">Área Florestal (em Hectares):</label>
+            <input type="number" id="hectares" placeholder="Ex: 150" required min="1">
+            
+            <button type="submit">Calcular Retenção de Impacto</button>
+        </form>
+
+        <div id="resultado" class="result-box">
+            <h3>Relatório de Sustentabilidade Estimado:</h3>
+            <p style="margin-bottom: 5px; margin-top: 10px;">• CO₂ Retido: <strong id="co2Result" style="color: #10b981;">0</strong> Toneladas métricas.</p>
+            <p>• Crédito de Carbono Gerado: <strong id="valorResult" style="color: #10b981;">0</strong> EUR para Investimentos de Ecossistema.</p>
+        </div>
+    </main>
+
+    <script>
+        function calcularImpacto(event) {
+            event.preventDefault();
+            
+            const hectares = parseFloat(document.getElementById('hectares').value);
+            
+            // Simulação matemática de retenção: 1 hectare de floresta madura retém em média 15 toneladas de CO2 por ano
+            const co2Retido = hectares * 15;
+            // Valor hipotético de mercado por tonelada de crédito de carbono: 45 euros
+            const valorCredito = co2Retido * 45;
+
+            document.getElementById('co2Result').innerText = co2Retido.toLocaleString('pt-PT');
+            document.getElementById('valorResult').innerText = valorCredito.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' });
+            
+            document.getElementById('resultado').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
